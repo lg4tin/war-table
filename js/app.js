@@ -2,11 +2,12 @@
 import { h, store, show, header, btn, toggle, sheet, applySettings } from './lib.js';
 import { cordonMenu } from './cordon/ui.js';
 import { pretextMenu } from './pretext/ui.js';
+import { tenaceMenu } from './tenace/ui.js';
 
 const GAMES = [
   { id: 'cordon', name: 'Cordon', tag: 'Hidden strengths, supply lines, five towns.', open: () => cordonMenu(home) },
   { id: 'pretext', name: 'Pretext', tag: 'Open board, secret sites, one accusation.', open: () => pretextMenu(home) },
-  { id: 'tenace', name: 'Tenace', tag: 'Trick-taking for territory. Planned.', open: null },
+  { id: 'tenace', name: 'Tenace', tag: 'Cards decide battles; terrain decides trumps.', open: () => tenaceMenu(home) },
 ];
 
 function home() {

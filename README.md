@@ -6,10 +6,12 @@ A small collection of original single-player strategy games, built as an offline
 
 **Pretext** is the second: every piece is visible on a 7×7 board, but each side has three secret scoring sites and one accusation. Rules are in [PRETEXT.md](PRETEXT.md) and inside the app.
 
+**Tenace** is the third: a trick-taking card game fought over a 13-province map, where the terrain of each province is trump there. Rules are in [TENACE.md](TENACE.md) and inside the app.
+
 Each game has:
 
 - Five computer levels (none of them can see your hidden information)
-- Solver-verified puzzles (37 for Cordon, 38 for Pretext)
+- Solver-verified puzzles (37 for Cordon, 38 for Pretext, 36 for Tenace)
 - An interactive tutorial
 - Saved progress, settings and game in progress, on the device
 
@@ -35,11 +37,15 @@ npm run puzzles
 npm run puzzles:pretext
 ```
 
-`npm run sim -- --a 4 --b 4 --games 200` plays Cordon AI-vs-AI games and prints balance statistics; `npm run sim:pretext` does the same for Pretext.
+```bash
+npm run puzzles:tenace
+```
+
+`npm run sim -- --a 4 --b 4 --games 200` plays Cordon AI-vs-AI games and prints balance statistics; `npm run sim:pretext` and `npm run sim:tenace` do the same for the other two.
 
 ## Layout
 
-Pretext mirrors the Cordon files under `js/pretext/`.
+Pretext and Tenace mirror the Cordon files under `js/pretext/` and `js/tenace/`.
 
 - `js/cordon/engine.js` — pure rules engine
 - `js/cordon/ai.js` — computer opponent

@@ -8,6 +8,8 @@
     "puzzles": "node tools/verify-puzzles.js",
     "serve": "node tools/serve.js",
     "puzzles:pretext": "node tools/verify-pretext.js",
-    "sim:pretext": "node tools/sim-pretext.js"
+    "sim:pretext": "node tools/sim-pretext.js",
+    "puzzles:tenace": "node tools/verify-tenace.js",
+    "sim:tenace": "node tools/sim-tenace.js"
   }
 }

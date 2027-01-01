@@ -1,6 +1,6 @@
 // Offline support: cache everything on install, serve from cache first, and
 // refresh the cache in the background so new versions arrive on the next launch.
-const CACHE = 'wartable-v4';
+const CACHE = 'wartable-v5';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib.js',

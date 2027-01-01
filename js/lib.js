@@ -85,7 +85,8 @@ export function iconBtn(name, label, onclick) {
 
 export function header(title, { back, right, sub } = {}) {
   return h('div', { class: 'bar' },
-    back ? iconBtn('back', 'Back', back) : h('div', { class: 'spacer48' }),
+    // call back() with no arguments: the tap event must not leak into screen functions
+    back ? iconBtn('back', 'Back', () => back()) : h('div', { class: 'spacer48' }),
     h('h1', null, title, sub ? h('span', { class: 'sub' }, sub) : null),
     right || h('div', { class: 'spacer48' }));
 }

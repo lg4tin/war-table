@@ -22,7 +22,7 @@ const DRAWS = {
 
 // ---------- menu ----------
 export function chessMenu(home) {
-  if (home) goHome = home;
+  if (typeof home === 'function') goHome = home;
   const c = C();
   const solved = PUZZLES.filter((p) => c.solved[p.id]).length;
   show(h('div', null,
@@ -174,6 +174,18 @@ function playScreen(game) {
         }) : null,
         btn('Rules', () => { close(); rulesScreen(() => playScreen(game)); }),
         btn('Save and leave', () => { close(); chessMenu(); }),
+        btn('Delete game', () => {
+          close();
+          sheet((shut) => [
+            h('h2', null, 'Delete this game?'),
+            h('p', null, 'It will be removed and will not count in your stats. To end it as a loss instead, use Resign.'),
+            h('div', { class: 'row' }, btn('Keep playing', shut), btn('Delete', () => {
+              shut();
+              if (store.data.chess.current === game) { store.data.chess.current = null; store.save(); }
+              chessMenu();
+            }, 'danger')),
+          ]);
+        }),
         btn('Resign', () => { close(); if (!view.over) { my = ++token; finish({ result: 'resign', winner: -game.color }); } }, 'danger')),
     ]);
   }

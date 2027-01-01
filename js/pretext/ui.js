@@ -28,7 +28,7 @@ const handRow = (mask, cls = '') => h('div', { class: 'hand ' + cls }, E.sitesOf
 
 // ---------- menu ----------
 export function pretextMenu(home) {
-  if (home) goHome = home;
+  if (typeof home === 'function') goHome = home;
   const c = P();
   const solved = PUZZLES.filter((p) => c.solved[p.id]).length;
   show(h('div', null,
@@ -166,6 +166,18 @@ function playScreen(game) {
         btn('Resume', close, 'primary'),
         btn('Rules', () => { close(); rulesScreen(() => playScreen(game)); }),
         btn('Save and leave', () => { close(); pretextMenu(); }),
+        btn('Delete game', () => {
+          close();
+          sheet((shut) => [
+            h('h2', null, 'Delete this game?'),
+            h('p', null, 'It will be removed and will not count in your stats. To end it as a loss instead, use Resign.'),
+            h('div', { class: 'row' }, btn('Keep playing', shut), btn('Delete', () => {
+              shut();
+              if (store.data.pretext.current === game) { store.data.pretext.current = null; store.save(); }
+              pretextMenu();
+            }, 'danger')),
+          ]);
+        }),
         btn('Resign', () => {
           close();
           if (s.winner === E.NONE) { s.winner = 1; s.reason = 'resign'; finish(true); }

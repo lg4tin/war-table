@@ -1,12 +1,14 @@
 // Offline support: cache everything on install, serve from cache first, and
 // refresh the cache in the background so new versions arrive on the next launch.
-const CACHE = 'wartable-v1';
+const CACHE = 'wartable-v2';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib.js',
   'js/cordon/engine.js', 'js/cordon/ai.js', 'js/cordon/solver.js', 'js/cordon/flip.js',
   'js/cordon/tasks.js', 'js/cordon/board.js', 'js/cordon/view.js', 'js/cordon/ui.js',
   'js/cordon/puzzles.js', 'js/cordon/puzzle-data.js', 'js/cordon/tutorial.js', 'js/cordon/rules.js',
+  'js/pretext/engine.js', 'js/pretext/ai.js', 'js/pretext/solver.js', 'js/pretext/tasks.js', 'js/pretext/board.js',
+  'js/pretext/view.js', 'js/pretext/ui.js', 'js/pretext/puzzles.js', 'js/pretext/puzzle-data.js', 'js/pretext/tutorial.js', 'js/pretext/rules.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png',
 ];
 

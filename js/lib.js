@@ -14,6 +14,9 @@ const DEFAULTS = {
     first: 'alt',
     games: 0,
   },
+  pretext: {
+    stats: {}, solved: {}, current: null, history: [], tutorialDone: false, level: 1, first: 'alt', games: 0,
+  },
 };
 
 function load() {
@@ -22,6 +25,7 @@ function load() {
   return {
     settings: { ...DEFAULTS.settings, ...(saved.settings || {}) },
     cordon: { ...DEFAULTS.cordon, ...(saved.cordon || {}) },
+    pretext: { ...DEFAULTS.pretext, ...(saved.pretext || {}) },
   };
 }
 

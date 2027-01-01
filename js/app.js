@@ -1,20 +1,20 @@
 // War Table — app shell: home screen, settings, offline support.
 import { h, store, show, header, btn, toggle, sheet, applySettings } from './lib.js';
 import { cordonMenu } from './cordon/ui.js';
+import { pretextMenu } from './pretext/ui.js';
 
 const GAMES = [
   { id: 'cordon', name: 'Cordon', tag: 'Hidden strengths, supply lines, five towns.', open: () => cordonMenu(home) },
-  { id: 'pretext', name: 'Pretext', tag: 'Open board, secret objectives. Planned.', open: null },
+  { id: 'pretext', name: 'Pretext', tag: 'Open board, secret sites, one accusation.', open: () => pretextMenu(home) },
   { id: 'tenace', name: 'Tenace', tag: 'Trick-taking for territory. Planned.', open: null },
 ];
 
 function home() {
-  const c = store.data.cordon;
   show(h('div', null,
     h('div', { class: 'scroll stack' },
       h('div', { class: 'hero' }, h('h1', null, 'War Table'), h('p', null, 'Thinking games for one. No luck in the moves.')),
       GAMES.map((g) => h('button', { class: 'card' + (g.open ? '' : ' off'), disabled: !g.open, onclick: g.open },
-        g.id === 'cordon' && c.current ? h('span', { class: 'meta' }, 'game in progress') : null,
+        store.data[g.id] && store.data[g.id].current ? h('span', { class: 'meta' }, 'game in progress') : null,
         h('h2', null, g.name), h('p', null, g.tag))),
       h('div', { style: 'flex:1' }),
       btn('Settings', settings))));
@@ -26,7 +26,7 @@ function settings() {
     header('Settings', { back: home }),
     h('div', { class: 'scroll stack' },
       h('div', { class: 'card' },
-        toggle('Confirm attacks', s.confirmAttack, (v) => { s.confirmAttack = v; store.save(); }),
+        toggle('Confirm attacks in Cordon', s.confirmAttack, (v) => { s.confirmAttack = v; store.save(); }),
         h('p', null, 'Shows the odds and asks before you commit to a fight.')),
       h('div', { class: 'card' },
         toggle('Animations', s.animations, (v) => { s.animations = v; store.save(); applySettings(); })),

@@ -184,3 +184,43 @@ button.card:active { background: var(--hex); }
 @media (max-height: 700px) {
   .panel { min-height: 112px; } .bar { min-height: 50px; } .btn { min-height: 50px; }
 }
+
+/* ---------- Pretext ---------- */
+.sq { fill: var(--hex); stroke: var(--hex-line); stroke-width: 2; }
+.sq.last { stroke: var(--ink); stroke-width: 3; stroke-opacity: .45; }
+.site { pointer-events: none; }
+.site-fill { fill: none; }
+.site-ring { fill: none; stroke: var(--gold); stroke-width: 5; stroke-dasharray: 9 7; }
+.site-x { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; opacity: 0; fill: none; }
+.site.mine .site-fill { fill: var(--south-tint); }
+.site.mine .site-ring { stroke: var(--south); stroke-dasharray: none; stroke-width: 6; }
+.site.theirs .site-fill { fill: var(--north-tint); }
+.site.theirs .site-ring { stroke: var(--north); stroke-dasharray: none; stroke-width: 6; }
+.site.think .site-ring { stroke: var(--north); }
+.site.ruled .site-ring { stroke: var(--muted); opacity: .45; }
+.site.burned .site-x { opacity: .7; }
+.site.burned .site-fill { opacity: .45; }
+.site.flag .site-ring { stroke: var(--bad); stroke-dasharray: none; stroke-width: 8; }
+.site-tag { font: 800 30px -apple-system, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: var(--hex); stroke-width: 6px; }
+.site-tag.on { stroke: var(--bg); }
+.pc circle { stroke-width: 0; }
+.unit.pc.sel circle { stroke: var(--ink); stroke-width: 6; }
+.notes { display: flex; align-items: stretch; gap: 6px; }
+.notes .who { width: 58px; font-size: 14px; font-weight: 700; color: var(--muted); flex: none; align-self: center; }
+.note { flex: 1; min-width: 0; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-weight: 750; font-size: 17px; line-height: 1.05; padding: 2px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.note small { font-size: 12px; font-weight: 650; color: var(--muted); }
+.note.think { background: var(--north-tint); border-color: var(--north); }
+.note.think small { color: var(--ink); }
+.note.ruled { opacity: .5; text-decoration: line-through; }
+.note.fixed { border-style: dashed; }
+.log { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto; margin: 4px 0; }
+.logrow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--hex); }
+.logrow > b { width: 22px; text-align: center; font-size: 18px; flex: none; }
+.logrow > div { display: flex; flex-direction: column; gap: 2px; flex: 1; font-size: 16px; font-weight: 600; }
+.logrow .pts { flex: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 750; }
+.logrow .n { color: var(--north); } .logrow .s { color: var(--south); }
+.fine { font-size: 14px; color: var(--muted); }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 10px; }
+.hand { display: flex; gap: 8px; align-items: center; justify-content: center; font-weight: 650; }
+.hand b { min-width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--south-tint); border: 2px solid var(--south); font-size: 18px; }
+.hand.n b { background: var(--north-tint); border-color: var(--north); }

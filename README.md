@@ -4,10 +4,14 @@ A small collection of original single-player strategy games, built as an offline
 
 **Cordon** is the first game: hidden strengths, supply lines and five towns on a 37-hex board. Rules are in [RULES.md](RULES.md) and inside the app.
 
-- Play the computer at five levels (none of them can see your hidden strengths)
-- 37 solver-verified puzzles
-- Interactive tutorial
-- Saves progress, settings and the game in progress on the device
+**Pretext** is the second: every piece is visible on a 7×7 board, but each side has three secret scoring sites and one accusation. Rules are in [PRETEXT.md](PRETEXT.md) and inside the app.
+
+Each game has:
+
+- Five computer levels (none of them can see your hidden information)
+- Solver-verified puzzles (37 for Cordon, 38 for Pretext)
+- An interactive tutorial
+- Saved progress, settings and game in progress, on the device
 
 ## Run locally
 
@@ -27,9 +31,15 @@ npm test
 npm run puzzles
 ```
 
-`npm run sim -- --a 4 --b 4 --games 200` plays AI-vs-AI games and prints balance statistics.
+```bash
+npm run puzzles:pretext
+```
+
+`npm run sim -- --a 4 --b 4 --games 200` plays Cordon AI-vs-AI games and prints balance statistics; `npm run sim:pretext` does the same for Pretext.
 
 ## Layout
+
+Pretext mirrors the Cordon files under `js/pretext/`.
 
 - `js/cordon/engine.js` — pure rules engine
 - `js/cordon/ai.js` — computer opponent

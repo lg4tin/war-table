@@ -8,10 +8,12 @@ A small collection of original single-player strategy games, built as an offline
 
 **Tenace** is the third: a trick-taking card game fought over a 13-province map, where the terrain of each province is trump there. Rules are in [TENACE.md](TENACE.md) and inside the app.
 
+**Chess** is the fourth: the standard game, with seven computer levels and mate-in-one, -two and -three puzzles. Notes on the computer and the puzzles are in [CHESS.md](CHESS.md).
+
 Each game has:
 
 - Five computer levels (none of them can see your hidden information)
-- Solver-verified puzzles (37 for Cordon, 38 for Pretext, 36 for Tenace)
+- Solver-verified puzzles (37 for Cordon, 38 for Pretext, 36 for Tenace, 36 for Chess)
 - An interactive tutorial
 - Saved progress, settings and game in progress, on the device
 
@@ -41,11 +43,15 @@ npm run puzzles:pretext
 npm run puzzles:tenace
 ```
 
-`npm run sim -- --a 4 --b 4 --games 200` plays Cordon AI-vs-AI games and prints balance statistics; `npm run sim:pretext` and `npm run sim:tenace` do the same for the other two.
+```bash
+npm run puzzles:chess
+```
+
+`npm run sim -- --a 4 --b 4 --games 200` plays Cordon AI-vs-AI games and prints balance statistics; `npm run sim:pretext`, `npm run sim:tenace` and `npm run sim:chess` do the same for the others.
 
 ## Layout
 
-Pretext and Tenace mirror the Cordon files under `js/pretext/` and `js/tenace/`.
+Pretext, Tenace and Chess mirror the Cordon files under `js/pretext/`, `js/tenace/` and `js/chess/`.
 
 - `js/cordon/engine.js` — pure rules engine
 - `js/cordon/ai.js` — computer opponent

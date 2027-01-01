@@ -285,3 +285,31 @@ button.tc:active:not(:disabled) { transform: scale(.96); }
 .handres { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 18px; font-size: 17px; margin: 4px 0 12px; align-items: baseline; }
 .handres b { font-variant-numeric: tabular-nums; text-align: right; } .handres .s { color: var(--south); } .handres .n { color: var(--north); }
 @media (max-height: 700px) { .tc { height: 46px; } .thand { min-height: 102px; } .thand.one { min-height: 54px; } .tslot .tc { height: 52px; } }
+
+/* ---------- Chess ---------- */
+:root { --sq-l: #efe6d2; --sq-d: #9dbcb2; --pw: #fffdf8; --pb: #262a2e; --pw-line: #262a2e; --pb-line: #e9e4d8; }
+@media (prefers-color-scheme: dark) { :root { --sq-l: #a9b1ae; --sq-d: #5f7674; --pw: #f6f3ec; --pb: #16191c; --pw-line: #16191c; --pb-line: #c9cdd0; } }
+.cgame .cwrap { flex: 0 1 auto; min-height: 0; display: flex; justify-content: center; padding: 0 8px; }
+.cboard { width: min(100%, calc(100dvh - 296px - var(--sat) - var(--sab))); min-width: 280px; aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border-radius: 8px; overflow: hidden; touch-action: manipulation; }
+.csq { position: relative; border: 0; padding: 0; margin: 0; border-radius: 0; font: inherit; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.csq.lt { background: var(--sq-l); } .csq.dk { background: var(--sq-d); }
+.csq.last { box-shadow: inset 0 0 0 100px rgba(214, 170, 40, .42); }
+.csq.sel { box-shadow: inset 0 0 0 100px rgba(214, 170, 40, .7); }
+.csq.chk { box-shadow: inset 0 0 0 100px rgba(200, 50, 40, .6); }
+.csq.hint { outline: 3.5px solid var(--good); outline-offset: -3.5px; z-index: 1; }
+.csq.tgt::after { content: ""; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(20, 24, 28, .32); }
+.csq.tgt.cap::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(20, 24, 28, .38); box-sizing: border-box; }
+.csq .cpc { width: 88%; height: 88%; display: block; position: relative; z-index: 2; pointer-events: none; }
+.cpc { stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.cpc.pw { fill: var(--pw); stroke: var(--pw-line); } .cpc.pb { fill: var(--pb); stroke: var(--pb-line); stroke-width: 1; }
+.cpc .eye { stroke: none; } .cpc.pw .eye { fill: var(--pw-line); } .cpc.pb .eye { fill: var(--pb-line); }
+.cpc .cut { fill: none; stroke-width: 1.6; } .cpc.pb .cut { stroke: var(--pb-line); }
+.csq i { position: absolute; font-style: normal; font-size: 11px; font-weight: 700; line-height: 1; color: rgba(20, 24, 28, .6); pointer-events: none; }
+.csq i.cf { right: 3px; bottom: 2px; } .csq i.cr { left: 3px; top: 2px; }
+.cbar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 2px 14px; font-size: 15px; color: var(--muted); }
+.cbar b { font-weight: 650; color: var(--ink); } .cbar b.turn::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--south); margin-left: 6px; vertical-align: middle; }
+.cbar .taken { display: flex; flex-wrap: wrap; min-width: 0; } .cbar .taken span { display: block; width: 14px; height: 20px; } .cbar .taken svg { margin-left: -3px; }
+.cbar .lead { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cgame .status { margin-top: 2px; }
+.promo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .promo .btn { min-height: 68px; padding: 6px; display: grid; place-items: center; }
+.statrow .track i.d { background: var(--gold); }

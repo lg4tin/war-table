@@ -1,6 +1,6 @@
 // Offline support: cache everything on install, serve from cache first, and
 // refresh the cache in the background so new versions arrive on the next launch.
-const CACHE = 'wartable-v3';
+const CACHE = 'wartable-v4';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/lib.js',
@@ -11,6 +11,8 @@ const ASSETS = [
   'js/pretext/view.js', 'js/pretext/ui.js', 'js/pretext/puzzles.js', 'js/pretext/puzzle-data.js', 'js/pretext/tutorial.js', 'js/pretext/rules.js',
   'js/tenace/engine.js', 'js/tenace/ai.js', 'js/tenace/solver.js', 'js/tenace/tasks.js', 'js/tenace/board.js',
   'js/tenace/view.js', 'js/tenace/ui.js', 'js/tenace/puzzles.js', 'js/tenace/puzzle-data.js', 'js/tenace/tutorial.js', 'js/tenace/rules.js',
+  'js/chess/engine.js', 'js/chess/ai.js', 'js/chess/solver.js', 'js/chess/tasks.js', 'js/chess/view.js',
+  'js/chess/ui.js', 'js/chess/puzzles.js', 'js/chess/puzzle-data.js', 'js/chess/tutorial.js', 'js/chess/rules.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png',
 ];
 

@@ -10,6 +10,8 @@
     "puzzles:pretext": "node tools/verify-pretext.js",
     "sim:pretext": "node tools/sim-pretext.js",
     "puzzles:tenace": "node tools/verify-tenace.js",
-    "sim:tenace": "node tools/sim-tenace.js"
+    "sim:tenace": "node tools/sim-tenace.js",
+    "puzzles:chess": "node tools/verify-chess.js",
+    "sim:chess": "node tools/sim-chess.js"
   }
 }

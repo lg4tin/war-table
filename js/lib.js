@@ -20,6 +20,9 @@ const DEFAULTS = {
   tenace: {
     stats: {}, solved: {}, current: null, history: [], tutorialDone: false, level: 1, first: 'alt', games: 0,
   },
+  chess: {
+    stats: {}, solved: {}, current: null, history: [], tutorialDone: false, level: 1, first: 'alt', games: 0,
+  },
 };
 
 function load() {
@@ -30,6 +33,7 @@ function load() {
     cordon: { ...DEFAULTS.cordon, ...(saved.cordon || {}) },
     pretext: { ...DEFAULTS.pretext, ...(saved.pretext || {}) },
     tenace: { ...DEFAULTS.tenace, ...(saved.tenace || {}) },
+    chess: { ...DEFAULTS.chess, ...(saved.chess || {}) },
   };
 }
 
